@@ -24,6 +24,30 @@
           "value": "在题设的两个角区间内，这一命题为均匀先验下单个触发传感器的最小误判识别给出一个显式的全局最优纯初态。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=3 the domain is nonempty. T and π−T belong to the domain and permit zero error, while the scalar-unitary angles 0 and π are excluded.",
+        "correspondence": {
+          "conclusion": "Every candidate on a minimizing layer with the prescribed coefficient squares achieves minimum error among all normalized pure probes.",
+          "correspondence": "The English and Chinese statements, frozen manuscript and official Lean file agree on the domains, both angle intervals and the error inequality. The tensor eigenbasis represents each allowed unitary and preserves the optimized objective.",
+          "definitions": "Section 2 defines the firing unitary and minimum-error POVM. Section 4 gives the threshold and defines the weight classes and their agreement counts. Section 6, equations (17)–(20), writes the objective as one minus Born success.",
+          "hypotheses": "There are n ≥ 3 qubit detectors, exactly one fires with uniform prior, and the common local unitary has eigenvalues exp(±iθ). The angle lies in (0,T] or [π−T,π).",
+          "reviewer": "site-review-yAB3GhU4TE7H5x6UxTkwZjb4tk-K6UDJaLp6YEie8Ws",
+          "scope": "The source proposition is Conjecture 1 for the global minimum-error model, including both threshold endpoints and all phases. Conjecture 2 concerns a strict averaging inequality for a pair of probes.",
+          "source_statement": "Conjecture 1 in §5, p. 10 of arXiv:2306.17401v6, asks whether the stated minimizing-layer probe optimizes the initial pure state for detector-sensor identification."
+        },
+        "dependencies": "The formal statement uses Mathlib for complex numbers, positive semidefinite matrices, and real inverse trigonometric functions. The source correspondence uses §§2 and 4, Conjecture 1, and equations (17)–(20).",
+        "domains": "Finite complex qubit tensors with pure initial states, real angles, and all n-outcome positive operator-valued measures on the full tensor space.",
+        "evidence": {
+          "audit_sha256": "d69441944ba12481f92d4a1ec4764fedd0c5b8436c49234e44d4506041b0dd09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "018f146b92369ae18b2384bef07211325bfbb098acc083762a0995ad903940e8"
+        },
+        "nonvacuity": "The nonempty finite weight range has a minimizer. Its uniform real coefficients form a normalized candidate. A one-outcome identity assignment gives an admissible global POVM.",
+        "preparer": "site-publication-5294492c4b910d295ce4fd8e311d3e83f4ef808b",
+        "reviewer": "site-review-yAB3GhU4TE7H5x6UxTkwZjb4tk-K6UDJaLp6YEie8Ws",
+        "source_sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2",
+        "target_digest": "8ce926fa58ec15e9d795175fb2aa4faf51975b8a79549a3ecc8e0cb568701d68"
+      },
       "source": {
         "authors": [
           "Caitao Zhan",
@@ -36,7 +60,7 @@
         "revision": "5294492c4b910d295ce4fd8e311d3e83f4ef808b",
         "sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ce926fa58ec15e9d795175fb2aa4faf51975b8a79549a3ecc8e0cb568701d68"
     }
   }
