@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034847-14A2-ZhanGuptaHilleryDickeOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the tensor-product eigenbasis of $U$, let $S_k$ be the set of basis words with exactly $k$ occurrences of $u_+$. For two fixed distinct sensor positions, let $R_k$ and $L_k$ count the words in $S_k$ whose entries at those positions agree and differ, respectively. Choose any $\\ell\\in\\{0,\\ldots,n\\}$ minimizing\n$$\n\\frac{R_k+\\cos(2\\theta)L_k}{R_k+L_k}\n\\quad\\text{over }k\\in\\{0,\\ldots,n\\}.\n$$\nTake the initial state $\\varphi$ with squared amplitudes $1/\\binom{n}{\\ell}$ on $S_\\ell$ and zero elsewhere. The amplitudes on $S_\\ell$ may have any phases. The equal-phase choice is a Dicke state in this basis.\n\nFor an arbitrary normalized initial pure state $\\psi$, let $\\psi_i=(I^{\\otimes i}\\otimes U\\otimes I^{\\otimes(n-i-1)})\\psi$ be the state when sensor $i$ fires, where $0\\le i<n$. Its optimal error probability is\n$$\nP(\\psi,U)=1-\\max_{\\{M_i\\}}\\frac1n\\sum_{i=0}^{n-1}\\langle\\psi_i,M_i\\psi_i\\rangle,\n$$\nwhere the maximum is over all global POVMs with one outcome per sensor, $M_i\\succeq 0$ and $\\sum_iM_i=I$. Does every proposed $\\varphi$ satisfy $P(\\varphi,U)\\le P(\\psi,U)$ for every normalized pure initial state $\\psi$?",
+          "title": "Zhan–Gupta–Hillery Conjecture 1 on Dicke-state optimality for detector sensors",
+          "value": "It identifies an explicit globally optimal pure initial state for equal-prior minimum-error identification of a single firing sensor in both stated angle intervals."
+        },
+        "zh": {
+          "statement": "在 $U$ 的张量积本征基中，记 $S_k$ 为恰有 $k$ 个 $u_+$ 的基字集合。固定两个不同的传感器位置，记 $R_k$ 和 $L_k$ 分别为 $S_k$ 中这两个位置相同和不同的基字数。取任意 $\\ell\\in\\{0,\\ldots,n\\}$，使\n$$\n\\frac{R_k+\\cos(2\\theta)L_k}{R_k+L_k}\n\\quad\\text{在 }k\\in\\{0,\\ldots,n\\}\\text{ 上取最小值}.\n$$\n取初态 $\\varphi$，使其在 $S_\\ell$ 上的振幅模平方均为 $1/\\binom{n}{\\ell}$，其余为零。$S_\\ell$ 上的振幅相位可以任取，取相同相位时即为这组基下的 Dicke 态。\n\n对任意归一化纯初态 $\\psi$，当第 $i$ 个传感器触发时，末态为 $\\psi_i=(I^{\\otimes i}\\otimes U\\otimes I^{\\otimes(n-i-1)})\\psi$，其中 $0\\le i<n$。其最优误判概率为\n$$\nP(\\psi,U)=1-\\max_{\\{M_i\\}}\\frac1n\\sum_{i=0}^{n-1}\\langle\\psi_i,M_i\\psi_i\\rangle,\n$$\n其中在所有全局正算子值测度（POVM）上取最大值，每个测量结果对应一个传感器，满足 $M_i\\succeq 0$ 和 $\\sum_iM_i=I$。对每个上述候选态 $\\varphi$ 和每个归一化纯初态 $\\psi$，是否均有 $P(\\varphi,U)\\le P(\\psi,U)$？",
+          "title": "Zhan–Gupta–Hillery 关于探测传感器 Dicke 态最优性的猜想 1",
+          "value": "在题设的两个角区间内，这一命题为均匀先验下单个触发传感器的最小误判识别给出一个显式的全局最优纯初态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Caitao Zhan",
+          "Himanshu Gupta",
+          "Mark Hillery"
+        ],
+        "locator": "Section 5, Conjecture 1, p. 10 of arXiv v6. Section 2 (pp. 2–3) gives the model, and Section 4, Theorem 2 and Observation 1 (pp. 6–7), gives the threshold and the counts.",
+        "path": "README.md",
+        "prior_credit": "Zhan, Gupta, and Hillery propose the Dicke layer in Conjecture 1. Their Theorem 2 and Corollary 1 give the zero-error range and an attaining state, which agrees with the conjecture at the threshold. Their Theorem 3 gives a conditional argument, and Section 7 gives numerical evidence. TrureTuring proves Conjecture 1 at revision 150fa8326d7ceb83d193426db10090878718f520 in D5.S3.Quantum.Measurement.DetectorSensorDickeOptimality.result. It averages feasible Gram-matrix decompositions over sensor permutations, bounds the success probability and attains the bound with a square-root measurement.",
+        "revision": "5294492c4b910d295ce4fd8e311d3e83f4ef808b",
+        "sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2"
+      },
+      "state": "preparing",
+      "target_digest": "8ce926fa58ec15e9d795175fb2aa4faf51975b8a79549a3ecc8e0cb568701d68"
+    }
+  }
 }
