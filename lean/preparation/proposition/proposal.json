@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Exactly one of the $n$ qubit sensors fires, each with prior probability $1/n$.",
+      "id": "single-firing-model",
+      "lean_fragment": "noncomputable def detectorFire {n : ℕ} (θ : ℝ) (i : Fin n) (ψ : DetectorWord n → ℂ) :\n    DetectorWord n → ℂ :=\n  fun x => Complex.exp ((if x i then 1 else -1) * (θ : ℂ) * Complex.I) * ψ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use radians and take $\\theta\\in(0,T]\\cup[\\pi-T,\\pi)$.",
+      "id": "angle-domain",
+      "lean_fragment": "noncomputable def detectorThreshold (n : ℕ) : ℝ :=\n  let q := (n + 1) / 2\n  Real.arccos (-(((q : ℝ) - 1) / q)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two fixed distinct sensor positions, let $R_k$ and $L_k$ count the words in $S_k$ whose entries at those positions agree and differ, respectively.",
+      "id": "minimizing-weight",
+      "lean_fragment": "def detectorWeight {n : ℕ} (x : DetectorWord n) : ℕ :=\n  (Finset.univ.filter (fun i => x i = true)).card\n\ndef detectorR {n : ℕ} (i j : Fin n) (k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun x : DetectorWord n => detectorWeight x = k ∧ x i = x j)).card\n\ndef detectorL {n : ℕ} (i j : Fin n) (k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun x : DetectorWord n => detectorWeight x = k ∧ x i ≠ x j)).card\n\nnoncomputable def detectorLayerOverlap {n : ℕ} (θ : ℝ) (i j : Fin n) (k : ℕ) : ℝ :=\n  ((detectorR i j k : ℝ) + Real.cos (2 * θ) * detectorL i j k) /\n    ((detectorR i j k : ℝ) + detectorL i j k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the maximum is over all global POVMs with one outcome per sensor, $M_i\\succeq 0$ and $\\sum_iM_i=I$.",
+      "id": "povm-error",
+      "lean_fragment": "noncomputable def detectorSuccess {n : ℕ} (θ : ℝ) (ψ : DetectorWord n → ℂ) (M : DetectorPOVM n) : ℝ :=\n  (1 / (n : ℝ)) * ∑ i, (star (detectorFire θ i ψ) ⬝ᵥ (M.effect i *ᵥ detectorFire θ i ψ)).re\n\n/-- The minimum error in Section 2, expressed using optimal success. -/\nnoncomputable def detectorMinimumError {n : ℕ} (θ : ℝ) (ψ : DetectorWord n → ℂ) : ℝ :=\n  1 - ⨆ M : DetectorPOVM n, detectorSuccess θ ψ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every proposed $\\varphi$ satisfy $P(\\varphi,U)\\le P(\\psi,U)$ for every normalized pure initial state $\\psi$?",
+      "id": "dicke-optimality",
+      "lean_fragment": "def detectorDickeSquares {n : ℕ} (l : ℕ) (φ : DetectorWord n → ℂ) : Prop :=\n  ∀ x, Complex.normSq (φ x) =\n    if detectorWeight x = l then 1 / (n.choose l : ℝ) else 0\n\n/-- Zhan, Gupta and Hillery, arXiv:2306.17401v6, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n) (θ : ℝ),\n    ((0 < θ ∧ θ ≤ detectorThreshold n) ∨\n      (Real.pi - detectorThreshold n ≤ θ ∧ θ < Real.pi)) →\n    ∀ l : ℕ, l ≤ n →\n      IsMinOn (detectorLayerOverlap (n := n) θ ⟨0, by omega⟩ ⟨1, by omega⟩) (Set.Iic n) l →\n      ∀ φ : DetectorWord n → ℂ, detectorDickeSquares l φ →\n        ∀ ψ : DetectorWord n → ℂ, (∑ x, Complex.normSq (ψ x)) = 1 →\n          detectorMinimumError θ φ ≤ detectorMinimumError θ ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5294492c4b910d295ce4fd8e311d3e83f4ef808b",
+  "reading": {
+    "en": {
+      "contribution": "The target compares every minimizing layer state, with arbitrary phases, against every normalized pure probe after optimizing the global measurement for each probe.",
+      "credit": "Caitao Zhan, Himanshu Gupta and Mark Hillery pose Conjecture 1 in arXiv:2306.17401v1 (30 June 2023), §5, p. 9, and v6 (8 August 2024), §5, p. 10. The fixed TrureTuring result supplies the later formal proof.",
+      "motivation": "The probability of identifying the firing sensor depends on the initial sensor state and the measurement. The authors ask whether a simple state supported on one weight layer attains the optimal minimum-error probability.",
+      "statement": "In the tensor-product eigenbasis of $U$, let $S_k$ be the set of basis words with exactly $k$ occurrences of $u_+$. For two fixed distinct sensor positions, let $R_k$ and $L_k$ count the words in $S_k$ whose entries at those positions agree and differ, respectively. Choose any $\\ell\\in\\{0,\\ldots,n\\}$ minimizing\n$$\n\\frac{R_k+\\cos(2\\theta)L_k}{R_k+L_k}\n\\quad\\text{over }k\\in\\{0,\\ldots,n\\}.\n$$\nTake the initial state $\\varphi$ with squared amplitudes $1/\\binom{n}{\\ell}$ on $S_\\ell$ and zero elsewhere. The amplitudes on $S_\\ell$ may have any phases. The equal-phase choice is a Dicke state in this basis.\n\nFor an arbitrary normalized initial pure state $\\psi$, let $\\psi_i=(I^{\\otimes i}\\otimes U\\otimes I^{\\otimes(n-i-1)})\\psi$ be the state when sensor $i$ fires, where $0\\le i<n$. Its optimal error probability is\n$$\nP(\\psi,U)=1-\\max_{\\{M_i\\}}\\frac1n\\sum_{i=0}^{n-1}\\langle\\psi_i,M_i\\psi_i\\rangle,\n$$\nwhere the maximum is over all global POVMs with one outcome per sensor, $M_i\\succeq 0$ and $\\sum_iM_i=I$. Does every proposed $\\varphi$ satisfy $P(\\varphi,U)\\le P(\\psi,U)$ for every normalized pure initial state $\\psi$?",
+      "title": "Zhan–Gupta–Hillery Conjecture 1 on Dicke-state optimality for detector sensors"
+    },
+    "zh": {
+      "contribution": "题目比较每个最小重叠权重层上具有指定模平方的任意相位初态与任意归一化纯初态，分别优化其全局测量后比较误判率。",
+      "credit": "Caitao Zhan、Himanshu Gupta 和 Mark Hillery 在 arXiv:2306.17401v1（2023 年 6 月 30 日）第 5 节第 9 页及 v6（2024 年 8 月 8 日）第 5 节第 10 页提出猜想 1。固定版本的 TrureTuring 声明提供后续形式化证明。",
+      "motivation": "识别触发传感器的误判率取决于初态和测量。作者猜想，取振幅只支撑在一个权重层上的特定量子态即可达到全局最优。",
+      "statement": "在 $U$ 的张量积本征基中，记 $S_k$ 为恰有 $k$ 个 $u_+$ 的基字集合。固定两个不同的传感器位置，记 $R_k$ 和 $L_k$ 分别为 $S_k$ 中这两个位置相同和不同的基字数。取任意 $\\ell\\in\\{0,\\ldots,n\\}$，使\n$$\n\\frac{R_k+\\cos(2\\theta)L_k}{R_k+L_k}\n\\quad\\text{在 }k\\in\\{0,\\ldots,n\\}\\text{ 上取最小值}.\n$$\n取初态 $\\varphi$，使其在 $S_\\ell$ 上的振幅模平方均为 $1/\\binom{n}{\\ell}$，其余为零。$S_\\ell$ 上的振幅相位可以任取，取相同相位时即为这组基下的 Dicke 态。\n\n对任意归一化纯初态 $\\psi$，当第 $i$ 个传感器触发时，末态为 $\\psi_i=(I^{\\otimes i}\\otimes U\\otimes I^{\\otimes(n-i-1)})\\psi$，其中 $0\\le i<n$。其最优误判概率为\n$$\nP(\\psi,U)=1-\\max_{\\{M_i\\}}\\frac1n\\sum_{i=0}^{n-1}\\langle\\psi_i,M_i\\psi_i\\rangle,\n$$\n其中在所有全局正算子值测度（POVM）上取最大值，每个测量结果对应一个传感器，满足 $M_i\\succeq 0$ 和 $\\sum_iM_i=I$。对每个上述候选态 $\\varphi$ 和每个归一化纯初态 $\\psi$，是否均有 $P(\\varphi,U)\\le P(\\psi,U)$？",
+      "title": "Zhan–Gupta–Hillery 关于探测传感器 Dicke 态最优性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034847-14A2-ZhanGuptaHilleryDickeOptimality",
+  "review_scope": {
+    "boundary_cases": "At n=3 the domain is nonempty. T and π−T belong to the domain and permit zero error, while the scalar-unitary angles 0 and π are excluded.",
+    "correspondence": {
+      "conclusion": "Every candidate on a minimizing layer with the prescribed coefficient squares achieves minimum error among all normalized pure probes.",
+      "correspondence": "The English and Chinese statements, frozen manuscript and official Lean file agree on the domains, both angle intervals and the error inequality. The tensor eigenbasis represents each allowed unitary and preserves the optimized objective.",
+      "definitions": "Section 2 defines the firing unitary and minimum-error POVM. Section 4 gives the threshold and defines the weight classes and their agreement counts. Section 6, equations (17)–(20), writes the objective as one minus Born success.",
+      "hypotheses": "There are n ≥ 3 qubit detectors, exactly one fires with uniform prior, and the common local unitary has eigenvalues exp(±iθ). The angle lies in (0,T] or [π−T,π).",
+      "reviewer": "site-review-yAB3GhU4TE7H5x6UxTkwZjb4tk-K6UDJaLp6YEie8Ws",
+      "scope": "The source proposition is Conjecture 1 for the global minimum-error model, including both threshold endpoints and all phases. Conjecture 2 concerns a strict averaging inequality for a pair of probes.",
+      "source_statement": "Conjecture 1 in §5, p. 10 of arXiv:2306.17401v6, asks whether the stated minimizing-layer probe optimizes the initial pure state for detector-sensor identification."
+    },
+    "dependencies": "The formal statement uses Mathlib for complex numbers, positive semidefinite matrices, and real inverse trigonometric functions. The source correspondence uses §§2 and 4, Conjecture 1, and equations (17)–(20).",
+    "domains": "Finite complex qubit tensors with pure initial states, real angles, and all n-outcome positive operator-valued measures on the full tensor space.",
+    "nonvacuity": "The nonempty finite weight range has a minimizer. Its uniform real coefficients form a normalized candidate. A one-outcome identity assignment gives an admissible global POVM.",
+    "preparer": "site-publication-5294492c4b910d295ce4fd8e311d3e83f4ef808b",
+    "reviewer": "site-review-yAB3GhU4TE7H5x6UxTkwZjb4tk-K6UDJaLp6YEie8Ws",
+    "source_sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2",
+    "target_digest": "8ce926fa58ec15e9d795175fb2aa4faf51975b8a79549a3ecc8e0cb568701d68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Caitao Zhan",
+      "Himanshu Gupta",
+      "Mark Hillery"
+    ],
+    "locator": "Section 5, Conjecture 1, p. 10 of arXiv v6. Section 2 (pp. 2–3) gives the model, and Section 4, Theorem 2 and Observation 1 (pp. 6–7), gives the threshold and the counts.",
+    "path": "README.md",
+    "prior_credit": "Zhan, Gupta, and Hillery propose the Dicke layer in Conjecture 1. Their Theorem 2 and Corollary 1 give the zero-error range and an attaining state, which agrees with the conjecture at the threshold. Their Theorem 3 gives a conditional argument, and Section 7 gives numerical evidence. TrureTuring proves Conjecture 1 at revision 150fa8326d7ceb83d193426db10090878718f520 in D5.S3.Quantum.Measurement.DetectorSensorDickeOptimality.result. It averages feasible Gram-matrix decompositions over sensor permutations, bounds the success probability and attains the bound with a square-root measurement.",
+    "revision": "5294492c4b910d295ce4fd8e311d3e83f4ef808b",
+    "sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2"
+  },
+  "source_digest": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2",
+  "sources": {
+    "README.md": {
+      "sha256": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse\n\nopen Matrix\n\nopen scoped ComplexOrder\n\n/-- A word labels a tensor product of the two eigenvectors of the firing unitary. -/\nabbrev DetectorWord (n : ℕ) := Fin n → Bool\n\n/-- Each outcome names one sensor. Effects act on the full tensor space. -/\nstructure DetectorPOVM (n : ℕ) where\n  effect : Fin n → Matrix (DetectorWord n) (DetectorWord n) ℂ\n  positive : ∀ i, (effect i).PosSemidef\n  complete : ∑ i, effect i = 1\n\ndef detectorWeight {n : ℕ} (x : DetectorWord n) : ℕ :=\n  (Finset.univ.filter (fun i => x i = true)).card\n\ndef detectorR {n : ℕ} (i j : Fin n) (k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun x : DetectorWord n => detectorWeight x = k ∧ x i = x j)).card\n\ndef detectorL {n : ℕ} (i j : Fin n) (k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun x : DetectorWord n => detectorWeight x = k ∧ x i ≠ x j)).card\n\nnoncomputable def detectorLayerOverlap {n : ℕ} (θ : ℝ) (i j : Fin n) (k : ℕ) : ℝ :=\n  ((detectorR i j k : ℝ) + Real.cos (2 * θ) * detectorL i j k) /\n    ((detectorR i j k : ℝ) + detectorL i j k)\n\n/-- Theorem 2's threshold, in radians. -/\nnoncomputable def detectorThreshold (n : ℕ) : ℝ :=\n  let q := (n + 1) / 2\n  Real.arccos (-(((q : ℝ) - 1) / q)) / 2\n\n/-- Applying the same qubit unitary at sensor i in its eigenbasis. -/\nnoncomputable def detectorFire {n : ℕ} (θ : ℝ) (i : Fin n) (ψ : DetectorWord n → ℂ) :\n    DetectorWord n → ℂ :=\n  fun x => Complex.exp ((if x i then 1 else -1) * (θ : ℂ) * Complex.I) * ψ x\n\nnoncomputable def detectorSuccess {n : ℕ} (θ : ℝ) (ψ : DetectorWord n → ℂ) (M : DetectorPOVM n) : ℝ :=\n  (1 / (n : ℝ)) * ∑ i, (star (detectorFire θ i ψ) ⬝ᵥ (M.effect i *ᵥ detectorFire θ i ψ)).re\n\n/-- The minimum error in Section 2, expressed using optimal success. -/\nnoncomputable def detectorMinimumError {n : ℕ} (θ : ℝ) (ψ : DetectorWord n → ℂ) : ℝ :=\n  1 - ⨆ M : DetectorPOVM n, detectorSuccess θ ψ M\n\ndef detectorDickeSquares {n : ℕ} (l : ℕ) (φ : DetectorWord n → ℂ) : Prop :=\n  ∀ x, Complex.normSq (φ x) =\n    if detectorWeight x = l then 1 / (n.choose l : ℝ) else 0\n\n/-- Zhan, Gupta and Hillery, arXiv:2306.17401v6, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n) (θ : ℝ),\n    ((0 < θ ∧ θ ≤ detectorThreshold n) ∨\n      (Real.pi - detectorThreshold n ≤ θ ∧ θ < Real.pi)) →\n    ∀ l : ℕ, l ≤ n →\n      IsMinOn (detectorLayerOverlap (n := n) θ ⟨0, by omega⟩ ⟨1, by omega⟩) (Set.Iic n) l →\n      ∀ φ : DetectorWord n → ℂ, detectorDickeSquares l φ →\n        ∀ ψ : DetectorWord n → ℂ, (∑ x, Complex.normSq (ψ x)) = 1 →\n          detectorMinimumError θ φ ≤ detectorMinimumError θ ψ\n",
+    "state": "preparing",
+    "target_digest": "8ce926fa58ec15e9d795175fb2aa4faf51975b8a79549a3ecc8e0cb568701d68"
+  },
+  "target_id": "proposition"
+}

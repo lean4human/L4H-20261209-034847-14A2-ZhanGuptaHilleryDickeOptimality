@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indices 0 and n−1 apply the unitary to the first and last factors respectively.",
+      "clause": "single-firing-model",
+      "conclusion": "The returned coefficient vector is exactly the fired state from §2.",
+      "definitions": "DetectorWord indexes the tensor eigenbasis. DetectorFire multiplies a coefficient by the eigenvalue of U determined by its i-th bit.",
+      "dependencies": "Finite indexing and the complex exponential express the tensor action. A unitary basis change preserves Born probabilities.",
+      "hypotheses": "A single sensor fires and the qubit unitary is common. True selects the plus eigenvector and false selects the minus eigenvector.",
+      "nonvacuity": "A computational basis word gives a unit vector whose fired state differs from it by a unit complex phase.",
+      "quantifiers": "Each i ranges over Fin n, and the input vector has an amplitude at every Boolean word.",
+      "scope_and_credit": "Zhan, Gupta and Hillery, arXiv:2306.17401v6, §2, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both T and π−T are included. The endpoints 0 and π are excluded. For n=3 the threshold is π/3.",
+      "clause": "angle-domain",
+      "conclusion": "The threshold and interval are the radian equivalents of Theorem 2 and Conjecture 1.",
+      "definitions": "Natural (n+1)/2 is the ceiling of n/2. The threshold takes half the real arccosine of −(q−1)/q.",
+      "dependencies": "Real.arccos and Real.pi express the angular quantities of the paper.",
+      "hypotheses": "The target includes the two outer intervals in radians.",
+      "nonvacuity": "At n=3, θ=π/4 is in the lower interval and 3π/4 is in the upper interval.",
+      "quantifiers": "The target quantifies over every n ≥ 3 and every real angle in the displayed union.",
+      "scope_and_credit": "Theorem 2 in §4, pp. 6–7, supplies T. Conjecture 1 in §5, p. 10, specifies the two angle intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The layers k=0 and k=n each have one word. Odd n can give two minimizing weights and the universal quantifier covers both.",
+      "clause": "minimizing-weight",
+      "conclusion": "DetectorLayerOverlap is (R_k+cos(2θ)L_k)/(R_k+L_k), the objective for picking a layer.",
+      "definitions": "DetectorWeight counts true bits. DetectorR and DetectorL partition the weight class by agreement at the two selected indices.",
+      "dependencies": "Finset filtering and cardinality supply the counts. Set.Iic n over naturals gives precisely the candidate set.",
+      "hypotheses": "The two indices are distinct. A permutation of positions preserves weight and agreement, so the target uses 0 and 1.",
+      "nonvacuity": "Every weight has at least one word and the finite set of weights has a minimizer.",
+      "quantifiers": "The weight is in 0 through n. The target covers every minimizer over all such weights.",
+      "scope_and_credit": "The partitions and counts come from §4, Observation 1 and Lemma 1, pp. 7–8. Conjecture 1 uses their ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed and the identity can be assigned to one outcome.",
+      "clause": "povm-error",
+      "conclusion": "The trace in equations (17)–(20) equals the displayed quadratic form. The supremum is the maximum because the finite-dimensional POVM set is compact and the objective is continuous.",
+      "definitions": "DetectorPOVM imposes positivity and completeness. DetectorSuccess averages the real Born probabilities with uniform prior 1/n. DetectorMinimumError subtracts optimal success from one.",
+      "dependencies": "0 ≤ M_i ≤ I follows from positivity and completeness, giving boundedness. Together with closedness this establishes compactness in the finite-dimensional matrix space.",
+      "hypotheses": "The comparison inputs are normalized, using the explicit norm-squared hypothesis for the competitor and the layer cardinality for the proposed state.",
+      "nonvacuity": "The identity effect at one outcome and zero elsewhere gives an admissible POVM for n ≥ 3.",
+      "quantifiers": "The supremum considers every family of full-space effects indexed by Fin n.",
+      "scope_and_credit": "The global minimum-error objective appears in §2, pp. 2–3, and §6, p. 13, equations (17)–(20).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the two thresholds the proposed states give orthogonal fired states. For n=3 the layers 1 and 2 are both covered.",
+      "clause": "dicke-optimality",
+      "conclusion": "The proposed state has minimum-error probability at most that of each competitor, so it is a global optimum.",
+      "definitions": "DetectorDickeSquares fixes squared amplitudes 1/choose(n,l) on the layer and zero elsewhere. The phases on the layer are free.",
+      "dependencies": "The common firing operators are diagonal, so independently changing coordinate phases conjugates all corresponding final states and all effects by one unitary. This preserves all Born probabilities.",
+      "hypotheses": "The weight lies in the candidate set and attains its minimum. The competitor is normalized and may have arbitrary amplitudes.",
+      "nonvacuity": "For any minimizing l, the equal real positive amplitude 1/sqrt(choose(n,l)) on the layer supplies a normalized witness.",
+      "quantifiers": "For every allowed n and angle, each minimizing weight and each complex amplitude assignment with the required squares are compared with every normalized pure probe.",
+      "scope_and_credit": "Caitao Zhan, Himanshu Gupta and Mark Hillery state Conjecture 1 in §5, p. 10 of v6 and p. 9 of the June 2023 v1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "018f146b92369ae18b2384bef07211325bfbb098acc083762a0995ad903940e8",
+  "repository": "lean4human/L4H-20261209-034847-14A2-ZhanGuptaHilleryDickeOptimality",
+  "reviewer_operation": "site-review-yAB3GhU4TE7H5x6UxTkwZjb4tk-K6UDJaLp6YEie8Ws",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v6 paper gives the sensor model, angular threshold, Hamming-weight partition, candidate coefficients and optimized error in §§2, 4–6. Boolean words give orthonormal coordinates and weight classes have size choose(n,l). Permuting sensor positions preserves the two counts. The POVM constraints are precisely the positive semidefinite and completeness constraints in the paper, and the compact feasible set realizes the supremum. The bilingual release and frozen Target.lean retain every substantive clause of Conjecture 1. Theorem 3 is conditional on Conjecture 2 and §7 is empirical evidence. All three source authors are credited.",
+  "source_digest": "158933d8f266e53e2674b7dd8606484cf89f32d5797fb8c08f1f10e754b3f3a2",
+  "target_id": "proposition"
+}
